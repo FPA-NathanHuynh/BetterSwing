@@ -1,0 +1,15 @@
+FQBN := "esp32:esp32:esp32c6"
+UPLOAD_SPEED := "115200"
+BUILD_PATH := "./build"
+SKETCH_DIR := "."
+
+[private]
+default:
+    just --choose
+
+build:
+    mkdir -p {{BUILD_PATH}}
+    arduino-cli compile --fqbn {{FQBN}} --build-path {{BUILD_PATH}} {{SKETCH_DIR}}
+
+upload PORT="/dev/tty.usbmodem1101":
+    arduino-cli upload -p {{PORT}} -b {{FQBN}} --board-options UploadSpeed={{UPLOAD_SPEED}} --build-path {{BUILD_PATH}} {{SKETCH_DIR}}
